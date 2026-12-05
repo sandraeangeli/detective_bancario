@@ -1,0 +1,467 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detective bancario</title><style>
+*{box-sizing:border-box}body{margin:0;background:#FBF9F5;color:#292b25;font:18px/1.6 system-ui,sans-serif}header{background:#eee7da;padding:20px;border-bottom:1px solid #d8cbb9}header div,main{max-width:900px;margin:auto}header div{font-weight:700;font-size:clamp(24px,4vw,36px)}main{padding:24px 16px 60px}article{background:white;border:1px solid #ded8ce;border-radius:16px;padding:clamp(18px,4vw,36px);box-shadow:0 4px 20px #493b2010}h1{font-size:clamp(24px,4vw,34px);line-height:1.25;color:#B85233;margin-top:0}h2{font-size:22px}p{white-space:pre-line}button,input{font:inherit}button{display:block;width:100%;text-align:left;padding:14px 18px;margin:12px 0;border:1px solid #B85233;border-radius:9px;background:#fff7f0;color:#78351f;cursor:pointer;font-weight:600}button:hover{background:#f4e4d7}button:focus-visible,input:focus-visible{outline:3px solid #225c8a;outline-offset:3px}button.primary{background:#B85233;color:white}label{display:block;margin:16px 0}input{width:100%;padding:10px;border:1px solid #999;border-radius:7px}section{padding:16px;background:#f4f5ed;border-radius:10px;margin:20px 0}article.final h1{color:#4F6838}.final button{border-color:#4F6838;color:#4F6838}.tag{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#6b6256}li{margin:6px 0}code{overflow-wrap:anywhere}textarea{width:100%;font:inherit} .body{white-space:pre-line} 
+.node-image{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:0 auto 20px;border-radius:10px}.voice-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.voice-controls button{width:auto;margin:0;padding:8px 16px}.voice-status{font-size:14px;margin:4px 0}.ai-notice{max-width:900px;margin:0 auto;padding:0 16px 24px;color:#62594e;font-size:13px;text-align:center}.node-image[hidden]{display:none}
+</style></head><body><header><div id="title"></div></header><main id="app"></main><footer class="ai-notice">Las imágenes de este simulador fueron generadas con inteligencia artificial y no corresponden a una entidad bancaria real.</footer><script>
+const DATOS_SIMULADOR = {
+  "title": "Sos un detective. Estás investigando un problema bancario en la concurrencia de transacciones.",
+  "variables": {
+    "ConsultoRecursos": "no",
+    "ConsultoOperaciones": "no",
+    "ConsultoOrden": "no"
+  },
+  "nodes": {
+    "N1": {
+      "id": "N1",
+      "label": "El inicio de la investigación Decisión",
+      "text": "Un banco ha detectado una posible anomalía en su sistema de gestión de cuentas luego de la ejecución de dos transacciones. Saldos iniciales de cada cuenta:\nCuenta A: $1000.\nCuenta B: $500.\nCuenta C: $1000. La transacción 1 (T1) transfiere $200 de la cuenta A a la cuenta B mientras que la transacción 2 (T2) transfiere $100 de la cuenta A a la cuenta C.\n\nSos el especialista en Bases de Datos encargado de investigar qué ocurrió, determinar si la planificación ejecutada presenta algún problema y, de ser necesario, diseñar una intervención que permita resolverlo.\n\n¿Por dónde comenzarías tu investigación?",
+      "closing": "—--",
+      "options": [
+        {
+          "id": "N1-A",
+          "text": "Investigar los recursos compartidos por las transacciones.",
+          "to": "N2A",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta el esquema de las transferencias y se invita a identificar los recursos compartidos.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N1-B",
+          "text": "Analizar las operaciones de lectura y escritura.",
+          "to": "N2B",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan 4 combinaciones de operaciones READ y WRITE para analizar la existencia de conflictos.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N1-C",
+          "text": "Investigar el orden de ejecución de las operaciones.",
+          "to": "N2C",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan cuatro situaciones para analizar las dependencias entre las transacciones.",
+          "requiresFeedback": false
+        }
+      ],
+      "type": "decision",
+      "situation": "Situación 1 - N1",
+      "title": "El inicio de la investigación"
+    },
+    "N2A": {
+      "id": "N2A",
+      "label": "Investigar los recursos compartidos Decisión",
+      "text": "Decidiste comenzar tu investigación analizando las cuentas bancarias sobre las cuales operan las transacciones T1 y T2.\n\nObserva detenidamente la imagen en pantalla que representa las transferencias que realiza cada transacción:\n● ¿Existe algún recurso compartido por ambas transacciones? ¿Cuál?\n● ¿Compartir un recurso es condición suficiente para que dos operaciones de distintas transacciones estén en conflicto?\n\nTomate el tiempo que necesites para reflexionar antes de continuar.",
+      "closing": "—-",
+      "options": [
+        {
+          "id": "N2A-A",
+          "text": "Integrar las evidencias.",
+          "to": "N3",
+          "effects": {},
+          "condition": "Se muestra retroalimentación",
+          "consequence": "Se presenta la planificación original completa para integrar los conocimientos disciplinares respecto de recursos compartidos y las evidencias consultadas.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "internalEffects": {
+        "ConsultoRecursos": "si"
+      },
+      "situation": "Situación 2A · N2A",
+      "title": "Investigar los recursos compartidos"
+    },
+    "N2B": {
+      "id": "N2B",
+      "label": "Situación 2B - N2B Consultar Operaciones Decisión",
+      "text": "Decidiste analizar las operaciones de lectura (READ) y escritura (WRITE) que realizan las transacciones T1 y T2.\n\nPara avanzar en tu investigación, la imagen te presenta cuatro situaciones que representan diferentes combinaciones de operaciones realizadas por ambas transacciones sobre la cuenta A.\n\nAnalizá las situaciones:\n● ¿En cuáles de estas situaciones considerás que existe un conflicto entre las operaciones?\n● ¿Qué condiciones deben cumplirse para que dos operaciones de distintas transacciones estén en conflicto?\n\nReflexioná antes de continuar con la investigación…",
+      "closing": "—--",
+      "options": [
+        {
+          "id": "N2B-A",
+          "text": "Integrar las evidencias",
+          "to": "N3",
+          "effects": {},
+          "condition": "Se muestra retroalimentación",
+          "consequence": "Se presenta la planificación original completa para analizar las operaciones en conflicto y sus consecuencias.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "internalEffects": {
+        "ConsultoOperaciones": "si"
+      },
+      "situation": "Situación 2B - N2B",
+      "title": "Consultar Operaciones"
+    },
+    "N2C": {
+      "id": "N2C",
+      "label": "Situación 2C - N2C Investigar el orden de ejecución Decisión",
+      "text": "Se muestran en la imagen cuatro situaciones que representan diferentes órdenes de ejecución de operaciones sobre la cuenta A. Analizá cada situación particular teniendo en cuenta:\n● ¿Qué diferencias encontrás entre los casos 1 y 2? ¿Y entre los casos 3 y 4?\n● ¿Cómo representarías las dependencias que pueden generarse en cada caso mediante un grafo de precedencia?\n\nTomate el tiempo que necesites para reflexionar antes de continuar.",
+      "closing": "",
+      "options": [
+        {
+          "id": "N2C-A",
+          "text": "Integrar las evidencias",
+          "to": "N3",
+          "effects": {},
+          "condition": "Se muestra retroalimentación",
+          "consequence": "Se presenta la planificación original completa para analizar el orden de ejecución y las dependencias.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos.",
+      "internalEffects": {
+        "ConsultoOrden": "si"
+      },
+      "situation": "Situación 2C – N2C",
+      "title": "Investigar el orden de ejecución"
+    },
+    "N3": {
+      "id": "N3",
+      "label": "Situación N3 Integrar las evidencias de la investigación Decisión",
+      "text": "Llegó el momento de integrar las evidencias consultadas durante tu investigación.\n\nSe presenta el registro completo de las operaciones realizadas originalmente por las transacciones T1 y T2. Podés tomar nota de tus respuestas a los siguientes interrogantes:\n● ¿Se trata de una planificación serial o no serial? ¿Por qué?\n● ¿Qué pares de operaciones podrían estar en conflicto?\n● Si hubiera dependencias, ¿Cómo las representarías mediante un grafo de precedencia? Imaginalo.\n● ¿La planificación es serializable por conflictos? ¿Cómo lo justificarías?\n● ¿Cuáles serían los saldos finales de las cuentas bancarias?\n\nEn función de lo reflexionado:\n\n¿Considerás que la planificación original no produce problemas o que resulta necesario intervenir para modificarla?",
+      "closing": "",
+      "options": [
+        {
+          "id": "N3-A",
+          "text": "Conservar la planificación original.",
+          "to": "N3A",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se mantiene el orden original de las operaciones y se solicita seleccionar los criterios para evaluar la planificación",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N3-B",
+          "text": "Diseñar una estrategia de intervención.",
+          "to": "N4",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan diferentes estrategias para modificar el orden de ejecución de las operaciones",
+          "requiresFeedback": false
+        }
+      ],
+      "type": "decision",
+      "situation": "Situación 3 – N3",
+      "title": "Integrar las evidencias de la investigación"
+    },
+    "N3A": {
+      "id": "N3A",
+      "label": "Situación 3A – N3A Conservar la planificación original Decisión",
+      "text": "Tu decisión es conservar la planificación original de las transacciones sin modificar el orden de ejecución de sus operaciones.\n\nComo especialista en Bases de Datos, necesitás evaluar las consecuencias de esta decisión y determinar si la planificación ejecutada no produce ningún conflicto.\n\nPara ello, disponés del registro de las operaciones y de los saldos iniciales de las cuentas bancarias.\n\n¿Qué aspectos considerarías para evaluar la planificación original y fundamentar tus conclusiones?",
+      "closing": "",
+      "options": [
+        {
+          "id": "N3A-A",
+          "text": "Analizar la conservación del invariante y la serializabilidad por conflictos.",
+          "to": "F1",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan los saldos finales y el grafo de precedencia, permitiendo caracterizar integralmente el problema sucedido.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N3A-B",
+          "text": "Analizar solamente la conservación del invariante.",
+          "to": "F2",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan los saldos finales y se evidencia que no se conserva el invariante del sistema.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N3A-C",
+          "text": "Analizar solamente la serializabilidad por conflictos.",
+          "to": "F3",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta el grafo de precedencia con un ciclo y se evidencia que la planificación no es serializable por conflictos.",
+          "requiresFeedback": false
+        }
+      ],
+      "type": "decision",
+      "situation": "Situación 3A – N3A",
+      "title": "Conservar la planificación original"
+    },
+    "F1": {
+      "id": "F1",
+      "label": "F1 – Una anomalía identificada mediante un análisis integral Final",
+      "text": "Evaluaste tanto la conservación del invariante como la serializabilidad por conflictos.\n\nAl analizar los resultados, podés observar que el saldo total final de las cuentas es de $2700, cuando debería mantenerse en $2500.\n\nAdemás, el grafo de precedencia presenta un ciclo entre T1 y T2. Por lo tanto, la planificación no es serializable por conflictos.\n\nEn la cuenta A se produjo una actualización perdida: ambas transacciones leyeron el saldo inicial y una de las escrituras sobreescribió la actualización realizada por la otra transacción y esto trajo inconvenientes.\n\nLos resultados obtenidos muestran que conservar la planificación original no permite resolver la anomalía.",
+      "closing": "¡Buen trabajo, detective! Aunque decidiste conservar la planificación original, los criterios de evaluación que seleccionaste te permitieron caracterizar integralmente el problema desde dos perspectivas complementarias: la consistencia de los datos respecto del invariante y la serializabilidad por conflictos.",
+      "options": [],
+      "type": "final",
+      "title": "F1 – Una anomalía identificada mediante un análisis integral"
+    },
+    "F2": {
+      "id": "F2",
+      "label": "F2 – Una anomalía detectada en los saldos Final",
+      "text": "Decidiste evaluar la conservación del invariante del sistema bancario.\n\nLos saldos finales muestran que el total de las cuentas es de $2700. No se mantuvo el saldo inicial.\n\nEste resultado permite detectar una anomalía en los datos y concluir que la planificación ejecutada no produjo el resultado esperado.\n\nSin embargo, el análisis de los saldos no permite, por sí solo, determinar formalmente si la planificación es serializable por conflictos.\n\nPara complementar tu análisis, podrías identificar las operaciones en conflicto, establecer las dependencias entre las transacciones y construir el grafo de precedencia. Te animo a que en otra situación similar, lo hagas!!!",
+      "closing": "¡Debés investigar más a fondo detective! Detectar una anomalía es un paso importante en toda investigación. De todas maneras, recordá que considerar diferentes perspectivas de un mismo problema permite construir conclusiones más completas y fundamentadas. Considerar un sólo criterio de evaluación te da una mirada parcial de la situación.",
+      "options": [],
+      "type": "final",
+      "title": "F2 – Una anomalía detectada en los saldos"
+    },
+    "F3": {
+      "id": "F3",
+      "label": "F3 – Una anomalía detectada en el grafo de precedencia Final",
+      "text": "Decidiste analizar la serializabilidad por conflictos.\n\nEl grafo de precedencia presenta dependencias en ambos sentidos entre T1 y T2, lo que genera un ciclo. Esta evidencia es suficiente para concluir que la planificación original no es serializable por conflictos.\n\nSin embargo, todavía no analizaste las consecuencias concretas de esta ejecución sobre los saldos de las cuentas bancarias.\n\nPara complementar tu investigación, podrías calcular los saldos finales y verificar si igualmente se conserva el invariante del sistema.",
+      "closing": "¡Hiciste un buen trabajo en una primera instancia de tu investigación! El próximo desafío consiste en relacionar los resultados que obtuviste teniendo en cuenta también si el dinero en cada una de las cuentas es el esperado.",
+      "options": [],
+      "type": "final",
+      "title": "F3 – Una anomalía detectada en el grafo de precedencia"
+    },
+    "N4": {
+      "id": "N4",
+      "label": "Situación 4 – N4 Diseñar una intervención Decisión",
+      "text": "A partir del análisis realizado, decidiste intervenir modificando la planificación original de las transacciones T1 y T2.\n\nTu desafío consiste en reorganizar la ejecución de las operaciones de manera que se conserve el invariante del sistema bancario y se obtenga una planificación serializable por conflictos.\n\nRecordá que cualquier reorganización deberá respetar el orden interno de las operaciones de cada transacción.\n\nExisten diferentes estrategias que podrías implementar. ¿Cuál elegirías?",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4-A",
+          "text": "Ejecutar completamente T1 y luego T2.",
+          "to": "N4A",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta una planificación serial en la que T1 se ejecuta antes que T2, acompañada de preguntas de reflexión.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N4-B",
+          "text": "Ejecutar completamente T2 y luego T1",
+          "to": "N4B",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta una planificación serial en la que T2 se ejecuta antes que T1, acompañada de preguntas de reflexión.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N4-C",
+          "text": "Implementar una planificación que intercale las operaciones de ambas transacciones.",
+          "to": "N4C",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presentan dos propuestas de planificación intercalada para que el estudiante las analice y seleccione una de ellas.",
+          "requiresFeedback": false
+        }
+      ],
+      "type": "decision",
+      "situation": "Situación 4 – N4",
+      "title": "Diseñar una intervención"
+    },
+    "N4A": {
+      "id": "N4A",
+      "label": "Situación 4A – N4A Ejecutar serialmente T1 y luego T2 Decisión",
+      "text": "Decidiste ejecutar primero todas las operaciones de la transacción T1 y luego todas las operaciones de la transacción T2.\n\nAnalizá:\n● ¿Existen operaciones en conflicto?\n● ¿Qué dependencias se establecen entre las transacciones?\n● ¿Es necesario construir el grafo de precedencia para determinar si esta planificación es serializable por conflictos? ¿Por qué?\n● ¿Cuáles serían los saldos finales de las cuentas bancarias?",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4A-A",
+          "text": "Finalizar la investigación",
+          "to": "F4",
+          "effects": {},
+          "condition": "Retroalimentación mostrada.",
+          "consequence": "Se presenta el resultado exitoso de la intervención mediante la ejecución serial de T1 y luego T2, junto con la reflexión final correspondiente.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "Decidiste modificar la planificación original ejecutando completamente T1 y luego T2.\n\nLos saldos finales muestran que se conserva el invariante del sistema bancario.\n\nLa planificación obtenida es serial y, por lo tanto, es serializable por conflictos. No es necesario construir el grafo de precedencia para demostrar esta propiedad, aunque su representación permite visualizar las dependencias entre las transacciones.\n\nComo podés observar, siguen existiendo operaciones en conflicto, pero todas las dependencias tienen el mismo sentido: T1 → T2.\n\nLa intervención realizada permitió resolver la anomalía de la planificación original.",
+      "situation": "Situación 4A – N4A",
+      "title": "Ejecutar serialmente T1 y luego T2"
+    },
+    "N4B": {
+      "id": "N4B",
+      "label": "Situación 4B – N4B Ejecutar serialmente T2 y luego T1 Decisión",
+      "text": "En esta oportunidad, decidiste modificar la planificación original dando prioridad a la transacción T2. Todas sus operaciones se ejecutarán antes de comenzar la ejecución de T1.\n\nReflexioná:\n● ¿Qué consecuencias tiene ejecutar primero T2 sobre los valores que posteriormente leerá T1?\n● ¿Influye el hecho de ejecutar primero T2 en la serializabilidad por conflictos de la planificación? Pensá en las dependencias\n● ¿Qué saldos finales esperás obtener?\n● ¿Considerás que esta estrategia permitiría resolver la anomalía bancaria? ¿Por qué?\n\nPodés registrar en tu cuaderno, tus propias conclusiones antes de seguir avanzando.",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4B-A",
+          "text": "Finalizar la investigación.",
+          "to": "F5",
+          "effects": {},
+          "condition": "Retroalimentación mostrada.",
+          "consequence": "Se presenta el resultado exitoso de la intervención mediante la ejecución serial de T2 y luego T1, junto con la reflexión final correspondiente.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "Decidiste modificar la planificación original ejecutando completamente T2 y luego T1.\n\nLos saldos finales muestran que se conserva el invariante del sistema bancario.\n\nLa planificación obtenida es serial y, por lo tanto, es serializable por conflictos. No es necesario construir el grafo de precedencia para demostrar esta propiedad, aunque su representación permite visualizar las dependencias entre las transacciones.\n\nComo podés observar, siguen existiendo operaciones en conflicto, pero todas las dependencias tienen el mismo sentido: T2 → T1.\n\nLa intervención realizada permitió resolver la anomalía de la planificación original",
+      "situation": "Situación 4B – N4B",
+      "title": "Ejecutar serialmente T2 y luego T1"
+    },
+    "F4": {
+      "id": "F4",
+      "label": "F4 – Intervención exitosa: ejecución serial de T1 y luego T2. Final",
+      "text": "La estrategia de intervención que seleccionaste permitió resolver la anomalía detectada en el sistema bancario.\n\nAl ejecutar completamente T1 antes de comenzar T2, lograste conservar el invariante del sistema y obtener una planificación serializable por conflictos.\n\nLa experiencia realizada permite reconocer que la existencia de operaciones en conflicto no constituye necesariamente un problema. Lo importante es cómo se organizan las operaciones y qué dependencias se establecen entre las transacciones.",
+      "closing": "¡Muy Buena intervención, detective! Encontraste una estrategia que permite resolver el problema.\n\nAhora bien, ¿será necesario renunciar a la intercalación de operaciones para lograr una ejecución serializable en cuanto a conflictos?",
+      "options": [],
+      "type": "final",
+      "title": "F4 – Intervención exitosa: ejecución serial de T1 y luego T2."
+    },
+    "F5": {
+      "id": "F5",
+      "label": "F5 – Intervención exitosa: ejecución serial de T2 y luego T1. Final",
+      "text": "La decisión de ejecutar primero T2 y luego T1 permitió resolver satisfactoriamente la anomalía bancaria.\n\nLa nueva planificación conserva el invariante del sistema y es serializable por conflictos.\n\nEn este problema particular, el orden elegido para ejecutar serialmente las transacciones modifica el sentido de las dependencias, pero no los saldos finales de las cuentas bancarias.",
+      "closing": "¡Buen trabajo, detective! Una misma problemática puede admitir diferentes soluciones válidas. Encontraste una de ellas. Explorar alternativas y fundamentar nuestras decisiones es parte esencial del trabajo de un especialista en Bases de Datos.",
+      "options": [],
+      "type": "final",
+      "title": "F5 – Intervención exitosa: ejecución serial de T2 y luego T1"
+    },
+    "N4C": {
+      "id": "N4C",
+      "label": "Situación 4C – N4C Título: El desafío de la concurrencia Decisión",
+      "text": "Decidiste intervenir sobre la planificación original sin recurrir a una ejecución estrictamente serial de las transacciones.\n\nPara ello, disponés de dos propuestas que intercalan las operaciones de T1 y T2, respetando el orden interno de las operaciones de cada transacción.\n\nAmbas propuestas reorganizan las operaciones de la planificación original, pero ¿permitirán resolver la anomalía bancaria?\n\nObservá detenidamente las dos planificaciones, prestando especial atención al orden en que se ejecutan las operaciones sobre los recursos compartidos.\n\n¿Cuál de las dos planificaciones seleccionarías como estrategia de intervención?",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4C-A",
+          "text": "Implementar la planificación A",
+          "to": "N4C1",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta la planificación A y se invita a analizar sus operaciones, dependencias y posibles resultados.",
+          "requiresFeedback": false
+        },
+        {
+          "id": "N4C-B",
+          "text": "Implementar la planificación B",
+          "to": "N4C2",
+          "effects": {},
+          "condition": "Ninguna",
+          "consequence": "Se presenta la planificación B y se invita a analizar las consecuencias del nuevo orden de ejecución",
+          "requiresFeedback": false
+        }
+      ],
+      "type": "decision",
+      "situation": "Situación 4C – N4C",
+      "title": "El desafío de la concurrencia"
+    },
+    "N4C1": {
+      "id": "N4C1",
+      "label": "N4C1 – Implementar la planificación A Decisión",
+      "text": "Seleccionaste la planificación A como estrategia de intervención, intercalando las operaciones de las transacciones T1 y T2.\n● ¿Qué valor lee T2 de la cuenta A?\n● ¿Qué pares de operaciones podrían estar en conflicto?\n● Si hay dependencias, ¿Cómo  las representarías mediante un grafo de precedencia?\n\nAhora bien…\n\n¿Considerás que esta estrategia permitirá resolver la anomalía sin recurrir a una ejecución serial? Pensá si es serializable en cuanto a conflicto y si se conserva el invariante\n\nDocumentá en tu cuaderno  tus conclusiones antes de continuar.",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4C1-A",
+          "text": "Finalizar la investigación",
+          "to": "F6",
+          "effects": {},
+          "condition": "Retroalimentación mostrada",
+          "consequence": "Se presenta una intervención exitosa mediante una planificación no serial, pero serializable por conflictos, que conserva el invariante",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "Analicemos los resultados de tu intervención\n\nEn la planificación seleccionada, T1 actualiza el saldo de la cuenta A antes de que T2 realice su lectura. Por lo tanto, T2 lee un saldo de $800 en lugar del saldo inicial de $1000.\n\nSi bien las operaciones de ambas transacciones se encuentran intercaladas y existen operaciones en conflicto, todas las dependencias tienen el mismo sentido: T1 → T2.\n\nEl grafo de precedencia no presenta ciclos. Por lo tanto, la planificación es serializable por conflictos.\n\nSe conserva el invariante del sistema bancario y se evita la actualización perdida.\n\nLa estrategia de intervención seleccionada permitió resolver la anomalía sin necesidad de ejecutar las transacciones serialmente.",
+      "title": "N4C1 – Implementar la planificación A"
+    },
+    "N4C2": {
+      "id": "N4C2",
+      "label": "N4C2 – Implementar la planificación B Decisión",
+      "text": "Decidiste implementar la planificación B como una alternativa para resolver la problemática. En esta propuesta se modificó el orden de ejecución de las operaciones respecto de la planificación original.\n\nObservá especialmente las operaciones que ambas transacciones realizan sobre la cuenta A y reflexioná:\n● ¿Qué valores leen T1 y T2 de la cuenta A?\n● ¿Qué sucede con las actualizaciones que realizan ambas transacciones sobre esa cuenta?\n● ¿Qué dependencias se generan como consecuencia del nuevo orden de ejecución?\n\n¿Será suficiente modificar el orden de ejecución de las operaciones de esta manera para resolver la anomalía?\n\nReflexioná y aproximá una respuesta antes de continuar.",
+      "closing": "",
+      "options": [
+        {
+          "id": "N4C2-A",
+          "text": "Finalizar la investigación",
+          "to": "F7",
+          "effects": {},
+          "condition": "Retroalimentación mostrada",
+          "consequence": "Se presenta una intervención que no resuelve la anomalía, no conserva el invariante y genera una planificación no serializable por conflictos.",
+          "requiresFeedback": true
+        }
+      ],
+      "type": "decision",
+      "feedback": "En la planificación seleccionada, ambas transacciones leen el saldo inicial de la cuenta A ($1000) antes de que alguna de ellas realice su escritura.\n\nT2 escribe un saldo de $900 y, posteriormente, T1 sobrescribe ese valor con $800. Como consecuencia, se pierde la actualización realizada por T2.\n\nAl analizar las operaciones en conflicto, se identifican dependencias en ambos sentidos: T1 → T2 y T2 → T1.\n\nEl grafo de precedencia presenta un ciclo. Por lo tanto, la planificación no es serializable por conflictos.\n\nLos saldos finales obtenidos evidencian un total de $2600!!!!. Debía ser $2500.\n\nSi bien modificaste el orden de ejecución de las operaciones respecto de la planificación original, la estrategia seleccionada no permitió resolver la anomalía.",
+      "title": "N4C2 - Implementar la planificación B"
+    },
+    "F6": {
+      "id": "F6",
+      "label": "F6 – Intervención exitosa mediante una planificación no serial Final",
+      "text": "La estrategia de intervención seleccionada permitió resolver satisfactoriamente la anomalía bancaria mediante una ejecución intercalada de las operaciones.\n\nLa planificación obtenida conserva el invariante del sistema y es serializable por conflictos.\n\nEsta experiencia permite reconocer que no es necesario ejecutar siempre las transacciones serialmente para obtener una planificación serializable por conflictos.\n\nLa concurrencia y la consistencia de los datos pueden ser compatibles cuando las operaciones se organizan adecuadamente.",
+      "closing": "¡Excelente trabajo, detective! Lograste resolver la anomalía sin renunciar a la concurrencia. Comprender cómo organizar las operaciones permite diseñar soluciones que aprovechen las posibilidades de la ejecución concurrente.\n\nFelicitaciones!!!",
+      "options": [],
+      "type": "final",
+      "title": "F6 – Intervención exitosa mediante una planificación no serial"
+    },
+    "F7": {
+      "id": "F7",
+      "label": "F7 – Una intervención que no resuelve la anomalía. Final",
+      "text": "No se pudo resolver el problema de esta manera.\n\nLa nueva planificación no conserva el invariante del sistema y tampoco es serializable por conflictos.\n\nEsta experiencia permite reconocer que no cualquier reorganización de las operaciones constituye una solución adecuada.\n\nPara diseñar una intervención exitosa, es necesario considerar las operaciones en conflicto, su orden de ejecución y las dependencias que se establecen entre las transacciones.",
+      "closing": "¡No termina aquí tu trabajo, detective! Una intervención que no produce los resultados esperados también constituye una oportunidad de aprendizaje. Revisar las decisiones, comprender sus consecuencias y explorar nuevas alternativas son acciones fundamentales para resolver problemas. Te animo a seguir aprendiendo!",
+      "options": [],
+      "type": "final",
+      "title": "F7 – Una intervención que no resuelve la anomalía»."
+    }
+  },
+  "contextualFeedback": {
+    "F1": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F2": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F3": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F4": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F5": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F6": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    },
+    "F7": {
+      "ConsultoRecursos": "La transacción T1 opera sobre las cuentas A y B, mientras que la transacción T2 opera sobre las cuentas A y C.\n\nPor lo tanto, la cuenta A es el único recurso compartido por ambas transacciones.\n\nSin embargo, compartir un recurso no es condición suficiente para que exista un conflicto entre dos operaciones. También es necesario considerar el tipo de operaciones que realizan las transacciones sobre dicho recurso.\n\nIdentificar los recursos compartidos constituye un aporte a la investigación, pero esta información, por sí sola, no resulta suficiente.",
+      "ConsultoOperaciones": "Dos operaciones están en conflicto cuando se cumplen simultáneamente las siguientes tres condiciones:\n● Pertenecen a distintas transacciones.\n● Operan sobre el mismo recurso.\n● Al menos una de ellas es una operación de escritura (WRITE).\n\nEntonces:\nEn el Caso 1 NO hay conflicto.\nEn el Caso 2 HAY conflicto\nEn el Caso 3 HAY conflicto\nEn el Caso 4 HAY conflicto\n\nSin embargo, la existencia de operaciones en conflicto no implica necesariamente que una planificación sea incorrecta o que no sea serializable por conflictos.\n\nIdentificar las operaciones en conflicto constituye un aporte a la investigación, pero también es necesario considerar el orden en que se ejecutan para establecer las dependencias entre las transacciones.",
+      "ConsultoOrden": "Para establecer las dependencias entre transacciones no basta con identificar las operaciones en conflicto. También es necesario considerar el orden en que se ejecutan.\n\nSi una operación de una transacción Ti se ejecuta antes que una operación de otra transacción Tj y ambas operaciones están en conflicto, se genera una arista Ti → Tj en el grafo de precedencia.\n\nAnalicemos las situaciones presentadas:\n● Caso 1: T1 lee A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 2: T2 escribe A antes de que T1 lea A. Se genera una arista T2 → T1.\n● Caso 3: T1 escribe A antes de que T2 escriba A. Se genera una arista T1 → T2.\n● Caso 4: T2 escribe A antes de que T1 escriba A. Se genera una arista T2 → T1.\n\nComo podés observar, modificar el orden de ejecución de dos operaciones en conflicto puede cambiar el sentido de la dependencia entre las transacciones. Para construir el grafo de precedencia de una planificación completa, es necesario identificar todos los pares de operaciones en conflicto y representar las dependencias correspondientes.\n\nUna planificación es serializable por conflictos si y sólo si su grafo de precedencia no contiene ciclos."
+    }
+  },
+  "ui": {
+    "continue": "Continuar",
+    "feedback": "Retroalimentación"
+  }
+};
+const D=DATOS_SIMULADOR, app=document.getElementById('app');document.getElementById('title').textContent=D.title;
+let student,vars,node,phase,route,pending;
+function el(tag,text,parent,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e}
+function screen(title,final=false){stopVoice();app.replaceChildren();const a=el('article',undefined,app,final?'final':'');const h=el('h1',title,a);h.tabIndex=-1;h.focus();window.scrollTo(0,0);return a}
+function btn(a,t,fn,primary=false){const b=el('button',t,a,primary?'primary':'');b.type='button';b.onclick=fn;return b}
+function start(){const a=screen('Identificación del estudiante');a.querySelector('h1').style.fontSize='22px';const f=el('form',undefined,a);const l=el('label','Nombre y Apellido (obligatorio)',f);const name=el('input',undefined,l);name.required=true;name.autocomplete='name';const l2=el('label','Legajo o DNI (opcional)',f);const id=el('input',undefined,l2);voiceControls(a,()=> 'Identificación del estudiante. Nombre y Apellido obligatorio. Legajo o DNI opcional. Comenzar.');const b=el('button','Comenzar',f,'primary');b.type='submit';f.onsubmit=e=>{e.preventDefault();if(!name.value.trim()){name.setCustomValidity('Ingresá tu nombre y apellido.');name.reportValidity();return}student={name:name.value.trim(),id:id.value.trim()};reset()};name.oninput=()=>name.setCustomValidity('')}
+function reset(){vars={...D.variables};route=[];pending=null;go('N1')}
+function go(id){node=id;phase='question';render()}
+function apply(effects){for(const [k,v] of Object.entries(effects||{})){if(!(k in vars))throw Error('Variable desconocida');vars[k]=typeof v==='number'?Math.max(0,Math.min(10,v)):v}}
+function visible(o){return !o.requiresFeedback||phase==='feedback'}
+function choose(o){if(!visible(o)||pending)return;apply(o.effects);route.push({node,option:o.id,text:o.text,to:o.to});go(o.to)}
+function content(a,t){const box=el('div',undefined,a,'body');for(const part of t.split(/\n\n/)){let ul=null;for(const line of part.split('\n')){if(line.startsWith('●')){if(!ul)ul=el('ul',undefined,box);el('li',line.slice(1).trim(),ul)}else{ul=null;el('p',line,box)}}}return box}
+function render(){const n=D.nodes[node];if(n.type==='final'){finish(n);return}const a=screen(n.title);addImage(a,n.id);if(n.situation)el('p',n.situation,a,'situation');if(phase==='feedback'){el('h2',D.ui.feedback,a);content(a,n.feedback)}else{content(a,n.text)}voiceControls(a,()=>[n.title,n.situation,phase==='feedback'?D.ui.feedback+'\n'+n.feedback:n.text,n.feedback&&phase==='question'?D.ui.continue:n.options.filter(visible).map(o=>o.text).join('\n')].filter(Boolean).join('\n'));if(n.feedback&&phase==='question'){btn(a,D.ui.continue,()=>{apply(n.internalEffects);phase='feedback';render()},true);return}for(const o of n.options.filter(visible))btn(a,o.text,()=>choose(o))}
+function finish(n){const a=screen(n.title,true);addImage(a,n.id);content(a,n.text);const c=el('section',undefined,a);el('h2','Comentario de cierre',c);el('p',n.closing,c);voiceControls(a,()=>[n.title,n.text,'Comentario de cierre. '+n.closing,'Registro del recorrido. Copiar código de recorrido. Realizar otro recorrido.'].filter(Boolean).join('\n'));const s=el('section',undefined,a);el('h2','Registro del recorrido',s);el('p',student.name+(student.id?' · '+student.id:''),s);for(const [k,v] of Object.entries(vars))el('p',k+': '+v,s);const ol=el('ol',undefined,s);for(const r of route)el('li',r.node+' · '+r.text+' → '+r.to,ol);const code=route.map(r=>r.option).join(' / ')+' / '+n.id;el('code',code,s);const status=el('p','',s);status.setAttribute('role','status');btn(s,'Copiar código de recorrido',async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Código copiado.'}catch{const t=el('textarea',code,s);t.value=code;t.select();try{if(document.execCommand('copy')){t.remove();status.textContent='Código copiado.'}else status.textContent='Seleccioná y copiá el código manualmente.'}catch{status.textContent='Seleccioná y copiá el código manualmente.'}}});btn(s,'Abrir formulario con mis datos',()=>{const estudiante=student.name+(student.id?' ('+student.id+')':'');const recorrido=route.map(r=>r.option).join(',');const resultado=n.id;const url='https://docs.google.com/forms/d/e/1FAIpQLScrUrHGjUGw9RkTsv25UMhAUJTSrC1gIFyae86inc3Zw3wopA/viewform?usp=pp_url&entry.1761138372='+encodeURIComponent(estudiante)+'&entry.1088948658='+encodeURIComponent(recorrido)+'&entry.1318637045='+encodeURIComponent(resultado);window.open(url,'_blank','noopener,noreferrer');status.textContent='Se abrió el formulario con tus datos ya completos. Falta que pulses Enviar';});btn(a,'Realizar otro recorrido',reset)}
+
+const imageDescriptions={N1:'Contexto del incidente bancario y transferencias',N2A:'Cuentas y transferencias de T1 y T2',N2B:'Cuatro casos de operaciones de lectura y escritura',N2C:'Órdenes de ejecución y nodos de los grafos',N3:'Planificación original de las transacciones',N3A:'Saldos y grafo para analizar',F1:'Resultados del análisis integral',F2:'Resultados de los saldos',F3:'Resultado del grafo de precedencia',N4:'Diseño de una intervención',N4A:'Ejecución serial de T1 y luego T2',N4B:'Ejecución serial de T2 y luego T1',F4:'Resultado de la intervención serial T1 y T2',F5:'Resultado de la intervención serial T2 y T1',N4C:'Propuestas de planificación concurrente',N4C1:'Planificación A',N4C2:'Planificación B',F6:'Resultado de la planificación intercalada exitosa',F7:'Resultado de la planificación intercalada fallida'};
+let speechVersion=0;
+let activeAudio=null;
+function stopVoice(){speechVersion++;if(activeAudio){const old=activeAudio;activeAudio=null;old.pause();old.removeAttribute("src");old.load();}if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+function addImage(a,id){if(!imageDescriptions[id])return;const img=document.createElement('img');img.className='node-image';img.alt=imageDescriptions[id];img.onerror=()=>{img.hidden=true};img.src='img/'+id.toLowerCase()+'.jpg';a.prepend(img)}
+function voiceControls(a,getText){const audioName=node ? node.toLowerCase()+(phase==='feedback'?'_retroalimentacion':'') : 'identificacion';const controls=el('div',undefined,a,'voice-controls');const status=el('p','',a,'voice-status');status.setAttribute('role','status');const listen=btn(controls,'Escuchar',()=>{stopVoice();const attempt=speechVersion;const recording=new Audio('audio/'+audioName+'.mp3');activeAudio=recording;status.textContent='Cargando audio…';let failed=false;function fallback(){if(failed||attempt!==speechVersion)return;failed=true;activeAudio=null;recording.pause();recording.removeAttribute('src');recording.load();synthetic()}recording.onerror=fallback;recording.onended=()=>{if(attempt===speechVersion){activeAudio=null;status.textContent='Audio finalizado.'}};recording.play().then(()=>{if(attempt===speechVersion&&!failed)status.textContent='Reproduciendo grabación…'}).catch(fallback);function synthetic(){if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){status.textContent='La lectura por voz no está disponible en este navegador.';return}const version=speechVersion;const raw=getText().replace(/→/g,' hacia ').replace(/\$/g,' pesos ').replace(/READ/g,'lectura').replace(/WRITE/g,'escritura');const chunks=raw.match(/[^.!?\n]+[.!?]?/g)||[raw];let i=0;const synth=window.speechSynthesis;const voices=synth.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='es-ar')||voices.find(v=>v.lang.toLowerCase().startsWith('es'));function next(){if(version!==speechVersion)return;if(i>=chunks.length){status.textContent='Lectura finalizada.';return}const u=new SpeechSynthesisUtterance(chunks[i++].trim());u.lang=voice?voice.lang:'es-AR';if(voice)u.voice=voice;u.onend=next;u.onerror=()=>{if(version===speechVersion)status.textContent='No se pudo reproducir la voz. Podés continuar leyendo el texto.'};synth.speak(u)}status.textContent='Leyendo con voz sintética…';next()}});btn(controls,'Detener',()=>{stopVoice();status.textContent='Lectura detenida.'});}
+
+start();</script></body></html>
